@@ -1,392 +1,309 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Milan Barot — Data Engineer</title>
-    <meta name="description"
-        content="Data Engineer specializing in healthcare data engineering, payer/TPA systems, ETL, Azure, HealthRules Payer, and modern lakehouse technologies.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milan Barot, Data Engineer</title>
+  <meta name="description" content="Milan Barot builds data pipelines for health insurance payers: claims, eligibility, EDI 834/837 and HealthRules Payer migrations on SQL Server, SSIS, Azure Data Factory and Databricks.">
+  <meta property="og:title" content="Milan Barot, Data Engineer">
+  <meta property="og:description" content="Healthcare payer data engineering: claims, eligibility, EDI 834/837, HealthRules Payer.">
+  <meta property="og:image" content="https://70milan.github.io/images/profile_opt.jpg">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f5a4b'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' text-anchor='middle' fill='%23f5f2ec'%3Emb%3C/text%3E%3C/svg%3E">
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="assets/css/enhanced-styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
 
-    <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-
-
 <body>
+<a class="skip" href="#work">Skip to work history</a>
+<div class="wrap">
 
-    <!-- Background Glows -->
-    <div class="bg-blob blob-1"></div>
-    <div class="bg-blob blob-2"></div>
+  <header class="topbar">
+    <nav aria-label="Sections">
+      <a href="#work">work</a>
+      <a href="#projects">projects</a>
+      <a href="#tools">tools</a>
+      <a href="assets/MilanBarot_HealthcareDataEngineer_2026.pdf">resume.pdf</a>
+    </nav>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle colour theme">dark</button>
+  </header>
 
-    <div class="page">
+  <div class="intro">
+    <div>
+      <img class="portrait" src="images/profile_opt.jpg" alt="Illustrated portrait of Milan" width="112" height="112">
+    </div>
+    <div>
+      <h1>Milan Barot</h1>
+      <p class="lede">
+        I build and run the data pipelines behind health insurance: claims, eligibility,
+        accumulators, and the EDI 834/837 files that go to CMS and to pharmacy and HSA vendors.
+      </p>
+      <p>
+        Six years in data engineering, nearly four on the payer side at Blue Cross Blue Shield
+        of Arizona and AmeriBen. Most of that work is SQL Server, SSIS and Azure Data Factory,
+        and a fair amount of it is moving payers off legacy systems onto HealthRules Payer.
+        Outside of work I've been building with Spark, Databricks and Delta Lake.
+      </p>
+      <p class="now">
+        <b>Now:</b> SQL Server developer at AmeriBen (through UST), moving employer-group
+        claims reporting from GBAS to HealthRules Payer. Based in Virginia, near DC.
+      </p>
+      <div class="links">
+        <a href="mailto:7milan16@gmail.com">7milan16@gmail.com</a>
+        <a href="https://github.com/70milan?tab=repositories">github</a>
+        <a href="https://www.linkedin.com/in/7mb16/">linkedin</a>
+        <a href="assets/MilanBarot_HealthcareDataEngineer_2026.pdf">resume (pdf)</a>
+      </div>
+    </div>
+  </div>
 
-        <!-- =====  NAVBAR  ===== -->
-        <nav class="navbar">
-            <a href="#hero" class="logo" style="text-decoration:none; cursor:pointer;" aria-label="Go to top section">MILAN<span class="dot">.</span></a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-            </ul>
-            <div class="nav-spacer"></div><!-- spacer for flex centering -->
-            
-            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
-            <i id="theme-icon" class="fa-regular fa-sun"></i>      
-        </button>
+  <!-- ============ WORK ============ -->
+  <section id="work">
+    <h2>work</h2>
+    <div class="body">
 
-        </nav>
+      <article class="entry">
+        <h3>AmeriBen <span class="where">via UST Global</span></h3>
+        <p class="meta">SQL Server Developer / Data Engineer · Jan 2026 – now · remote</p>
+        <ul>
+          <li>Migrating claims and financial reporting for self-funded employer groups from the
+            legacy GBAS platform to HealthRules Payer. 20+ client-facing reports so far: large
+            claims, financial summaries, contract savings, utilization, lag analysis and
+            level-of-coverage census.</li>
+          <li>Built combined GBAS + HRP reports for clients whose data sits on both systems,
+            including the first client live on both, so they see one stop-loss and large-claims
+            picture during the cutover.</li>
+          <li>Traced wrong lag results on adjusted claims back to the migrated source data
+            instead of patching each report, which fixed it for every client at once.</li>
+          <li>Reports rebuilt with AI coding tools (Devin, Windsurf) get checked against
+            current production output before they ship.</li>
+        </ul>
+        <p class="stack"><span>stack</span> SQL Server 2022 · Azure SQL · SSRS · SSIS · HealthRules Payer · TFS</p>
+      </article>
 
-        <!-- =====  HERO  ===== -->
-        <section class="hero" id="hero">
-            <div class="status-pill reveal-up">
-                <div class="pulse-dot"></div>
-                Seeking Next Technical Challenge
-            </div>
+      <article class="entry">
+        <h3>Blue Cross Blue Shield of Arizona <span class="where">via Mastek</span></h3>
+        <p class="meta">Data Engineer · Sep 2022 – Oct 2025 · Phoenix, AZ</p>
+        <ul>
+          <li>Consolidated EDI 834 and 837 generation (enrollment, claims, dental) into three SSIS
+            packages that produce more than 35 distinct file types for CMS, replacing a pile of
+            one-off jobs.</li>
+          <li>Shipped 25+ production deployments for CMS data exchanges, including emergency
+            releases against federal reporting deadlines.</li>
+          <li>Rebuilt the high-priority eligibility and claims pipelines after the 2024 Change
+            Healthcare (CHC) cyberattack took them down.</li>
+          <li>Used Azure Data Factory to move legacy member and claims data into HealthRules Payer
+            on Azure.</li>
+          <li>Built eligibility, claims, accumulator and value-based care feeds for OptumRx,
+            HealthEquity (with Deloitte) and Equality Health, scheduled through ActiveBatch with
+            FTP delivery.</li>
+          <li>Cut run time on hybrid on-prem/cloud extracts by about 25%. Led a small offshore
+            team and scoped new work with the business for Mastek's SOWs.</li>
+        </ul>
 
-            <h1 class="hero-name reveal-up">
-                <span class="line1">MILAN</span>
-                <span class="line2">BAROT</span>
-            </h1>
+        <figure class="flow" aria-label="EDI pipeline at BCBS Arizona">
+          <ol>
+            <li><div class="node"><b>SQL Server</b><span>enrollment, claims, dental</span></div></li>
+            <li><div class="node"><b>3 SSIS packages</b><span>shared EDI framework</span></div></li>
+            <li><div class="node"><b>35+ file types</b><span>834 / 837</span></div></li>
+            <li><div class="node"><b>ActiveBatch + FTP</b><span>fixed names and cadence</span></div></li>
+            <li><div class="node"><b>CMS, vendors</b><span>OptumRx, HealthEquity…</span></div></li>
+          </ol>
+          <figcaption class="caption">EDI generation and delivery, simplified.</figcaption>
+        </figure>
 
-            <div class="hero-sub reveal-up">
-                <span class="typing-text typing-cursor"></span>
-            </div>
+        <p class="stack"><span>stack</span> SQL Server · SSIS · SSRS · Azure Data Factory · Azure SQL · ActiveBatch · C# · HealthRules Payer</p>
+      </article>
 
-            <a href="#contact" class="hero-cta reveal-up">Get in Touch</a>
-        </section>
+      <article class="entry">
+        <h3>CBRE</h3>
+        <p class="meta">Data Engineer · Feb 2021 – Sep 2022 · Dallas, TX</p>
+        <ul>
+          <li>Wrote Python, SQL and PostgreSQL pipelines on CBRE's internal ETL framework, turning
+            analysts' rules for property usage, tenant risk and leasing performance into code.</li>
+          <li>Brought in Google Mobility Reports and BREAM energy assessments as Parquet datasets
+            behind the Power BI dashboards leadership used during COVID.</li>
+          <li>Kept the daily and weekly Databricks batch jobs running: monitoring, reruns and
+            recovery.</li>
+        </ul>
+        <p class="stack"><span>stack</span> Python · SQL · PostgreSQL · Pandas · PySpark · Airflow · Power BI</p>
+      </article>
 
-        <!-- =====  ABOUT  ===== -->
-        <section class="about-section" id="about">
-            <div class="about-grid">
+      <article class="entry">
+        <h3>AmNet Services</h3>
+        <p class="meta">ETL / SQL Server Developer · Oct 2019 – Aug 2020 · Fairfield, NJ</p>
+        <ul>
+          <li>SSIS ingestion of cell network test data from Excel, flat files and Access, a
+            dimensional warehouse for it, and SSRS / Power BI reports on signal strength, dropped
+            calls and E911 test-call success.</li>
+        </ul>
+        <p class="stack"><span>stack</span> SSIS · SSRS · T-SQL · ERwin · Power BI</p>
+      </article>
 
-                <!-- Mascot Card -->
-                <div class="mascot-card gs-hover-3d reveal-up">
-                    <div class="mascot-inner">
+    </div>
+  </section>
 
-                        <img src="images/emoji_self.jpeg" alt="Emoji Self Compressed" class="mascot-img" />
-                    </div>
-                    <!-- <div class="year-badge">
-                        <span class="num">6+</span>
-                        <span class="label">Years in Tech</span>
-                    </div> -->
-                </div>
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <h2>projects</h2>
+    <div class="body">
 
-                <!-- Text Side -->
-                <div class="about-content">
-                    <div class="section-label">About Me</div>
-                    <h2 class="section-heading reveal-up">
-                        Building Data Systems<br>
-                        That Are <span class="accent">Fast & Reliable.</span>
-                    </h2>
-                    <p class="about-text reveal-up">
-                        Senior Data Engineer with 6+ years of experience building and optimizing data pipelines, 
-                        reporting systems, and ETL solutions across healthcare, real estate, and telecom. 
-                        My core expertise is healthcare data engineering, with hands-on experience across payer and 
-                        TPA environments, HealthRules Payer, claims and eligibility data, SQL Server, Azure, 
-                        and legacy-to-modern platform migrations. 
-                        I specialize in translating complex business requirements into reliable, production-ready 
-                        data solutions, with a growing focus on Apache Spark, Databricks, and 
-                        modern lakehouse architectures.
+      <article class="entry">
+        <h3>Can public data beat a prediction market?</h3>
+        <p class="meta">PredictIQ · Kalshi political markets · 2026</p>
+        <p>
+          I wanted to know whether any cheap public signal (news, sentiment, event data or an
+          LLM's reasoning) predicts Kalshi political-market outcomes better than the market's
+          own price, out of sample. So I built a lakehouse to test it: 16 news RSS feeds, GDELT,
+          Congress.gov and live Kalshi data on a five-minute cycle, about 20 Docker containers,
+          with a RAG layer and LLMs writing bull and bear cases for each market.
+        </p>
 
-                    </p>
-                    <div class="about-cards reveal-up">
-                        <div class="info-card gs-hover-3d">
-                            <div class="card-icon"><i class="fas fa-database"></i></div>
-                            <h4>Data Engineering</h4>
-                            <p>Healthcare ETL, SQL optimization, data pipelines, reporting systems, and legacy-to-modern platform migration across payer and TPA environments.</p>
-                        </div>
-                        <div class="info-card gs-hover-3d">
-                            <div class="card-icon"><i class="fas fa-robot"></i></div>
-                            <h4>Modern Data Platforms</h4>
-                            <p>Apache Spark, PySpark, Databricks, Delta Lake, and lakehouse architectures, with hands-on projects extending traditional data engineering into modern platforms.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <figure class="flow" aria-label="PredictIQ pipeline">
+          <ol>
+            <li><div class="node"><b>Sources</b><span>RSS ×16, GDELT, Congress.gov, Kalshi</span></div></li>
+            <li><div class="node"><b>Bronze</b><span>raw Parquet</span></div></li>
+            <li><div class="node"><b>Silver</b><span>4 PySpark transforms, Delta</span></div></li>
+            <li><div class="node"><b>Gold</b><span>3 transforms, signals</span></div></li>
+            <li><div class="node"><b>Analysis</b><span>ChromaDB RAG, Llama 3.3, FastAPI + React</span></div></li>
+          </ol>
+          <figcaption class="caption">Every five minutes. A human approves each trade; sizing uses the Kelly criterion.</figcaption>
+        </figure>
 
-        <!-- =====  SKILLS  ===== -->
-        <section class="skills-section" id="skills">
-            <div class="skills-header">
-                <div class="section-label" style="justify-content:center;">Tech Stack</div>
-                <h2 class="section-heading" style="text-align:center;">
-                    Technical <span class="accent">Expertise</span>
-                </h2>
-                <p>Specialized in scalable data engineering, cloud infrastructure, and AI-powered production systems.
-                </p>
-            </div>
-
-            <div class="skills-grid">
-                <!-- Card 1: Languages -->
-                <div class="skill-card reveal-up gs-hover-3d">
-                    <div class="skill-icon-box"><i class="fas fa-terminal"></i></div>
-                    <h3>Languages</h3>
-                    <ul class="skill-list">
-                        <li><i class="devicon-python-plain"></i> Python (Data / AI)</li>
-                        <li><i class="devicon-azuresqldatabase-plain"></i> SQL (Databricks / Postgres)</li>
-                        <li><i class="devicon-javascript-plain"></i> JavaScript (Node.js)</li>
-                        <li><i class="devicon-bash-plain"></i> Bash / Shell</li>
-                    </ul>
-                </div>
-                <!-- Card 2: Cloud & Infra -->
-                <div class="skill-card reveal-up gs-hover-3d">
-                    <div class="skill-icon-box"><i class="fas fa-cloud"></i></div>
-                    <h3>Cloud & Infra</h3>
-                    <ul class="skill-list">
-                        <li><i class="devicon-azure-plain"></i> Azure Databricks / ADF</li>
-                        <li><i class="devicon-amazonwebservices-plain-wordmark"></i> AWS S3 / Lambda</li>
-                        <li><i class="devicon-docker-plain"></i> Docker</li>
-                        <li><i class="devicon-github-original"></i> GitHub Actions / CI-CD</li>
-                    </ul>
-                </div>
-                <!-- Card 3: AI & Pipelines -->
-                <div class="skill-card reveal-up gs-hover-3d">
-                    <div class="skill-icon-box"><i class="fas fa-brain"></i></div>
-                    <h3>AI & Pipelines</h3>
-                    <ul class="skill-list">
-                        <li><i class="fas fa-robot"></i> LLM / RAG Pipelines</li>
-                        <li><i class="devicon-apacheairflow-plain"></i> Apache Airflow</li>
-                        <li><i class="fas fa-cubes"></i> Dagster</li>
-                        <li><i class="devicon-apachespark-plain"></i> Pyspark / Pandas</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====  PROJECTS  ===== -->
-        <section class="projects-section" id="projects">
-            <div class="projects-header">
-                <div class="title-block">
-                    <div class="section-label">Strategic Projects</div>
-                    <h2 class="section-heading" style="margin-bottom:0;">
-                        Portfolio <span class="accent">Showcase</span>
-                    </h2>
-                </div>
-                <a href="https://github.com/70milan?tab=repositories" target="_blank" class="gh-link">
-                    GitHub Repositories <i class="fas fa-arrow-right"></i>
-                </a>
-            </div>
-
-            <div class="projects-grid">
-                <!-- Project 1 — Kalshi Custom Predictions -->
-                <div class="project-card gs-hover-3d reveal-up">
-                    <div class="project-visual">
-                        <img src="images/kalshi_dark_opt.jpg" id="kalshi-project-img" alt="Kalshi Custom Predictions" class="popup-img" style="cursor: zoom-in;">
-                    </div>
-                    <div class="project-info">
-                        <h3>Kalshi Custom Predictions</h3>
-                        <p>Real-time data engineering pipeline identifying mispriced contracts on the Kalshi prediction
-                            market. Ingests live RSS feeds and GDELT events through a Medallion architecture
-                            (Bronze → Silver → Gold), indexes news via ChromaDB RAG, and issues Buy/Sell signals
-                            using Groq's Llama 3.3 with Kelly Criterion position sizing.</p>
-                        <div class="project-tech">
-                            <span class="tech-label">Tech Stack</span>
-                            <ul>
-                                <li><i class="devicon-apachespark-plain"></i> PySpark / Pandas</li>
-                                <li><i class="fas fa-database"></i> DuckDB / Delta Lake</li>
-                                <li><i class="fas fa-brain"></i> ChromaDB / Groq LLM</li>
-                                <li><i class="devicon-docker-plain"></i> Docker / FastAPI</li>
-                            </ul>
-                        </div>
-                        <div class="action-row">
-                            <a href="https://70milan.github.io/Kalshi_PredictionProject/" target="_blank" class="download-link">
-                                <i class="fas fa-chart-line"></i>
-                                View Project
-                            </a>
-                        </div>
-                        <div class="project-footer" style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06);">
-                            <span class="impact-badge">Impact: Real-Time Alpha Signals</span>
-                            <a href="https://github.com/70milan/Kalshi_PredictionProject" target="_blank" class="ext-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 2 — RealTime Context Engine -->
-                <div class="project-card gs-hover-3d reveal-up">
-                    <div class="project-visual">
-                    <img src="images/realtime_dark_opt.jpg" id="realtime-project-img" alt="RealTime Context Engine" class="popup-img" style="cursor: zoom-in;">
-                    </div>
-                    <div class="project-info">
-                        <h3>RealTime Context Engine</h3>
-                        <p>Real-time AI co-pilot for technical interviews. Pairs an Electron shell with a FastAPI
-                            backend to ingest live screen + audio, inject resume context via a custom RAG pipeline, and
-                            stream grounded answers with sub-second latency.</p>
-                        <div class="project-tech">
-                            <span class="tech-label">Tech Stack</span>
-                            <ul>
-                                <li><i class="devicon-python-plain"></i> Python / FastAPI</li>
-                                <li><i class="devicon-electron-original"></i> Electron / Node.js</li>
-                                <li><i class="fas fa-robot"></i> OpenAI GPT / SSE</li>
-                                <li><i class="fas fa-lock"></i> RSA / PyInstaller</li>
-                            </ul>
-                        </div>
-                        <!-- <div class="details-grid">
-                            <div class="detail-tag"><i class="devicon-python-plain"></i> Python</div>
-                            <div class="detail-tag"><i class="devicon-javascript-plain"></i> JavaScript</div>
-                            <div class="detail-tag"><i class="devicon-html5-plain"></i> HTML5</div>
-                            <div class="detail-tag"><i class="devicon-css3-plain"></i> CSS</div>
-                            <div class="detail-tag"><i class="devicon-sass-original"></i> SASS</div>
-                            <div class="detail-tag"><i class="devicon-electron-original"></i> Electron</div>
-                            <div class="detail-tag"><i class="fas fa-paint-brush"></i> Glassmorphism UI</div>
-                            <div class="detail-tag"><i class="fas fa-brain"></i> GPT-4+</div>
-                            <div class="detail-tag"><i class="fas fa-brain"></i> GPT-5+</div>
-                            <div class="detail-tag"><i class="devicon-openai-plain"></i> OpenAI API</div>
-                            <div class="detail-tag"><i class="fas fa-lock"></i> Hardware Licensing</div>
-                            <div class="detail-tag"><i class="devicon-markdown-original"></i> Markdown</div>
-                        </div> -->
-                        <div class="action-row">
-                            <a href="https://github.com/mjulez70/realtimecontextengine/releases/latest" target="_blank"
-                                class="download-link" id="latest-release-link">
-                                <i class="fas fa-download"></i>
-                                Download Demo Release
-                            </a>
-                            <div class="os-badge">
-                                <i class="fab fa-windows"></i>
-                                Windows Only
-                            </div>
-                        </div>
-                        <div class="smartscreen-alert">
-                            <i class="fas fa-shield-halved"></i>
-                            <p>
-                                <span>SmartScreen may prompt you</span> — this app uses a local developer certificate.
-                                If Windows flags it, click <span class="highlight">More info</span> → <span
-                                    class="highlight">Run anyway</span> to proceed.
-                            </p>
-                        </div>
-                        <div class="project-footer"
-                            style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,0.06);">
-                            <span class="impact-badge">Impact: Sub-second TTFT</span>
-                            <a href="https://github.com/70milan/RealTime_Context_Engine" target="_blank"
-                                class="ext-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="project-card gs-hover-3d reveal-up">
-                    <div class="project-visual">
-                    <img src="images/music_sync_dark_opt.jpg" id="music-sync-project-img" alt="Cross-Platform Music Sync" class="popup-img" style="cursor: zoom-in;">
-                    </div>
-                    <div class="project-info">
-                        <h3>Cross-Platform Music Sync</h3>
-                        <p>Automated ELT pipeline keeping YouTube Music and Spotify libraries in sync. Persists state to
-                            S3 to prevent duplicates; runs monthly via Dagster.</p>
-                        <div class="project-tech">
-                            <span class="tech-label">Tech Stack</span>
-                            <ul>
-                                <li><i class="devicon-python-plain"></i> Python / Pandas</li>
-                                <li><i class="fas fa-diagram-project"></i> Dagster</li>
-                                <li><i class="fab fa-aws"></i> AWS S3 / PostgreSQL</li>
-                                <li><i class="fas fa-key"></i> OAuth 2.0 / REST</li>
-                            </ul>
-                        </div>
-                        <div class="project-footer">
-                            <span class="impact-badge">Impact: 0 Manual Steps</span>
-                            <a href="https://github.com/70milan/Youtube_Spotify_Syncronization_Dagster" target="_blank"
-                                class="ext-link"><i class="fas fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3 -->
-                <div class="project-card gs-hover-3d reveal-up">
-                    <div class="project-visual">
-                    <img src="images/spotify_dark_opt.jpg" id="spotify-project-img" alt="Spotify Analytics" class="popup-img" style="cursor: zoom-in;">
-                    </div>
-                    <div class="project-info">
-                        <h3>Spotify Liked Songs Analytics</h3>
-                        <p>Analytics pipeline surfacing listening patterns from Spotify audio features. Staged to
-                            PostgreSQL, transformed with Pandas, visualized in Power BI dashboards, and orchestrated with Airflow/Dagster within Docker containers.</p>
-                        <div class="project-tech">
-                            <span class="tech-label">Tech Stack</span>
-                            <ul>
-                                <li><i class="devicon-python-plain"></i> Python / Pandas</li>
-                                <li><i class="devicon-postgresql-plain"></i> PostgreSQL</li>
-                                <li><i class="devicon-apacheairflow-plain"></i> Airflow / Dagster</li>
-                                <li><i class="fas fa-chart-column"></i> Power BI / Docker</li>
-                            </ul>
-                        </div>
-                        <div class="project-footer">
-                            <span class="impact-badge">Impact: Automated Monthly</span>
-                            <a href="https://github.com/70milan/spotifynolib" target="_blank" class="ext-link"><i
-                                    class="fas fa-arrow-up-right-from-square"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 4 — Healthcare EDI & CMS Compliance -->
-                <div class="project-card gs-hover-3d reveal-up">
-                    <div class="project-visual" style="min-height: 220px;">
-                        <img src="images/healthcare_dark_opt.jpg" id="bcbs-project-img" alt="BCBS System Architecture" class="popup-img" style="cursor: zoom-in;">
-                    </div>
-                    <div class="project-info">
-                        <h3>Healthcare EDI & CMS Compliance Platform</h3>
-                        <p>Architected a consolidated EDI 834/837 framework at BCBS Arizona, automating generation
-                            and delivery of 35+ distinct CMS file types through three core SSIS packages. Orchestrated
-                            legacy payer data migration to HealthRules Payer on Azure via ADF, restored critical pipelines
-                            after the 2024 CHC system breach, and maintained 100% federal compliance across 25+
-                            production deployments in a regulated healthcare environment.</p>
-                        <div class="project-tech">
-                            <span class="tech-label">Tech Stack</span>
-                            <ul>
-                                <li><i class="devicon-azure-plain"></i> Azure ADF / SQL</li>
-                                <li><i class="devicon-microsoftsqlserver-plain"></i> SSIS / SSRS</li>
-                                <li><i class="fas fa-file-medical"></i> EDI 834 / 837</li>
-                                <li><i class="fas fa-gears"></i> HealthRules / ActiveBatch</li>
-                            </ul>
-                        </div>
-                        <div class="project-footer">
-                            <span class="impact-badge">Impact: 100% CMS Compliance</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====  CONTACT  ===== -->
-        <div class="contact-section" id="contact">
-            <div class="contact-card reveal-up">
-                <h2>Let's <span class="accent">Collaborate.</span></h2>
-                <p class="sub">Open to technical discussions about data engineering and AI, as well as challenging
-                    collaboration opportunities.</p>
-                <a href="mailto:7milan16@gmail.com" class="email-btn">7milan16@gmail.com</a>
-
-                <div class="social-row">
-                    <a href="https://www.linkedin.com/in/7mb16/" target="_blank" class="social-link">
-                        <i class="fab fa-linkedin-in"></i>
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/70milan?tab=repositories" target="_blank" class="social-link">
-                        <i class="fab fa-github"></i>
-                        GitHub
-                    </a>
-                    <a href="assets/MilanBarot_HealthcareDataEngineer_2026.pdf" target="_blank" class="social-link">
-                        <i class="fas fa-file-pdf"></i>
-                        Resume
-                    </a>
-                </div>
-                <p class="footer-copy">© <span id="current-year"></span> Milan Barot — Senior Data Engineer</p>
-                <script>
-                    document.getElementById('current-year').textContent = new Date().getFullYear();
-                </script>            
-          </div>
+        <p>
+          Each signal was tested with walk-forward validation (no lookahead) and bootstrapping.
+          The answer was mostly no:
+        </p>
+        <table class="findings">
+          <thead><tr><th>signal</th><th>result</th></tr></thead>
+          <tbody>
+            <tr><td>Sentiment, momentum, reversion, GDELT, gpt-4o-mini</td><td>All lost to the market price.</td></tr>
+            <tr><td>LLM probability estimates</td><td><span class="num">+7.2%</span> edge at 108 markets, shrinking to <span class="num">+1.1%</span> at 274 settled markets.</td></tr>
+            <tr><td>A <span class="num">+45%</span> ROI cohort</td><td>Longshot bias, not information.</td></tr>
+            <tr><td>Stop-losses</td><td>Win rate fell from <span class="num">74%</span> to <span class="num">43%</span> over 171 out-of-sample trades. Prices mean-revert, so stops sold the dips.</td></tr>
+          </tbody>
+        </table>
+        <p>
+          At horizons of weeks, these markets look efficiently priced against cheap public
+          signals. Caveats: one venue, one year, possible leakage from LLM training data, and I
+          haven't tested arbitrage within markets.
+        </p>
+        <div class="actions">
+          <a href="https://70milan.github.io/Kalshi_PredictionProject/">project write-up</a>
+          <a href="https://github.com/70milan/Kalshi_PredictionProject">source</a>
         </div>
+      </article>
 
-    </div><!-- /page -->
+      <article class="entry">
+        <h3>RealTime Context Engine</h3>
+        <p class="meta">Desktop app · Windows</p>
+        <p>
+          A desktop assistant for live technical interviews. An Electron shell captures screen
+          and audio and sends it to a FastAPI backend, which pulls relevant parts of my resume
+          through a RAG pipeline and streams an answer back over SSE. The first token arrives in
+          under a second.
+        </p>
+        <figure class="flow" aria-label="RealTime Context Engine flow">
+          <ol>
+            <li><div class="node"><b>Electron</b><span>screen + audio capture</span></div></li>
+            <li><div class="node"><b>FastAPI</b><span>transcribe, build prompt</span></div></li>
+            <li><div class="node"><b>RAG</b><span>resume context</span></div></li>
+            <li><div class="node"><b>LLM</b><span>streamed over SSE</span></div></li>
+          </ol>
+        </figure>
+        <div class="actions">
+          <a id="release-link" href="https://github.com/mjulez70/realtimecontextengine/releases/latest">Download for Windows</a>
+          <a href="https://github.com/70milan/RealTime_Context_Engine">source</a>
+        </div>
+        <p class="note">
+          It's signed with a local developer certificate, so Windows SmartScreen may warn you.
+          Choose <i>More info</i> → <i>Run anyway</i>.
+        </p>
+      </article>
 
-    <script src="assets/js/enhanced-logic.js"></script>
-    <script src="assets/js/image-popup.js"></script>
-    <script src="assets/js/theme-toggle.js"></script>
-    <script>
-    document.getElementById('theme-toggle').onclick = function() {
- 
-    </script>
+      <article class="entry">
+        <h3>YouTube Music → Spotify sync</h3>
+        <p class="meta">Dagster · runs monthly</p>
+        <p>
+          Copies new liked songs from YouTube Music into Spotify Liked Songs. A state file in S3
+          remembers which videos have been handled, so reruns never add duplicates.
+        </p>
+        <figure class="flow" aria-label="Music sync Dagster job">
+          <ol>
+            <li><div class="node"><b>Read state</b><span>processed IDs from S3</span></div></li>
+            <li><div class="node"><b>YouTube</b><span>50 latest liked, new only</span></div></li>
+            <li><div class="node"><b>Match</b><span>Spotify search, skip existing</span></div></li>
+            <li><div class="node"><b>Load</b><span>add in batches of 50</span></div></li>
+            <li><div class="node"><b>Write state</b><span>back to S3</span></div></li>
+          </ol>
+        </figure>
+        <div class="actions">
+          <a href="https://github.com/70milan/Youtube_Spotify_Syncronization_Dagster">source</a>
+        </div>
+      </article>
 
+      <article class="entry">
+        <h3>Spotify listening analytics</h3>
+        <p class="meta">Airflow / Dagster · Docker</p>
+        <p>
+          Pulls my liked songs and their audio features from the Spotify API, stages them in
+          PostgreSQL, reshapes them with Pandas and charts listening patterns in Power BI. Runs
+          monthly in Docker.
+        </p>
+        <div class="actions">
+          <a href="https://github.com/70milan/spotifynolib">source</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ TOOLS ============ -->
+  <section id="tools">
+    <h2>tools</h2>
+    <div class="body">
+      <dl class="defs">
+        <dt>healthcare</dt>
+        <dd>Claims, eligibility &amp; enrollment, accumulators, provider, value-based care, EDI 834/837, CMS submissions, HealthRules Payer, HIPAA</dd>
+        <dt>daily</dt>
+        <dd>SQL Server, T-SQL, SSIS, SSRS, Azure Data Factory, Azure SQL</dd>
+        <dt>lakehouse</dt>
+        <dd>Python, PySpark, Databricks, Delta Lake, DuckDB, PostgreSQL</dd>
+        <dt>orchestration</dt>
+        <dd>ActiveBatch, SQL Server Agent, Airflow, Dagster, Docker, Jenkins, Git</dd>
+        <dt>apps &amp; AI</dt>
+        <dd>FastAPI, React, ChromaDB, OpenAI and Groq APIs, Devin, Windsurf</dd>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section id="education">
+    <h2>education</h2>
+    <div class="body">
+      <dl class="defs">
+        <dt>2026</dt>
+        <dd>Databricks Certified Data Engineer Associate</dd>
+        <dt>2022</dt>
+        <dd>B.S. Information Technology (Software Engineering), Washington University of Science &amp; Technology</dd>
+        <dt>2019</dt>
+        <dd>B.A.S. Computer Information Systems, City University of New York</dd>
+      </dl>
+    </div>
+  </section>
+
+  <footer>
+    <span>Open to data engineering roles. Email <a href="mailto:7milan16@gmail.com">7milan16@gmail.com</a>.</span>
+    <span>© <span id="year">2026</span> Milan Barot</span>
+  </footer>
+
+</div>
+<script src="assets/js/site.js"></script>
 </body>
-
 </html>
