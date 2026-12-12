@@ -4,12 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Milan Barot, Data Engineer</title>
-  <meta name="description" content="Milan Barot builds data pipelines for health insurance payers: claims, eligibility, EDI 834/837 and HealthRules Payer migrations on SQL Server, SSIS, Azure Data Factory and Databricks.">
+  <meta name="description" content="Milan Barot builds data pipelines for health insurance payers: claims, eligibility, EDI 834/837 and HealthRules Payer migrations, plus AI-driven lakehouse pipelines.">
   <meta property="og:title" content="Milan Barot, Data Engineer">
-  <meta property="og:description" content="Healthcare payer data engineering: claims, eligibility, EDI 834/837, HealthRules Payer.">
-  <meta property="og:image" content="https://70milan.github.io/images/profile_opt.jpg">
+  <meta property="og:description" content="Healthcare payer data engineering and AI-driven data pipelines.">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231f5a4b'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' text-anchor='middle' fill='%23f5f2ec'%3Emb%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23161614'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='15' font-weight='bold' text-anchor='middle' fill='%238af5c2'%3Emb%3C/text%3E%3C/svg%3E">
 
   <script>
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
@@ -35,24 +34,28 @@
   </header>
 
   <div class="intro">
-    <div>
-      <img class="portrait" src="images/profile_opt.jpg" alt="Illustrated portrait of Milan" width="112" height="112">
-    </div>
-    <div>
-      <h1>Milan Barot</h1>
+    <dl class="facts">
+      <dt>based</dt><dd>Virginia, near DC</dd>
+      <dt>now</dt><dd>AmeriBen via UST</dd>
+      <dt>years</dt><dd>6, four in payer data</dd>
+      <dt>works in</dt><dd>SQL Server, Azure Data Factory, Python, PostgreSQL</dd>
+      <dt>also builds</dt><dd>AI-driven lakehouse pipelines (PySpark, Delta Lake, Docker)</dd>
+    </dl>
+    <div class="intro-main">
+      <h1 class="typed">
+        <span class="sr-only">Milan Barot</span>
+        <span class="typed-text" id="typed" aria-hidden="true">Milan Barot</span><span class="cur" id="cur" aria-hidden="true"></span>
+      </h1>
       <p class="lede">
-        I build and run the data pipelines behind health insurance: claims, eligibility,
-        accumulators, and the EDI 834/837 files that go to CMS and to pharmacy and HSA vendors.
+        I build the data pipelines behind health insurance: claims, eligibility, and the files
+        that go to CMS and vendors.
       </p>
       <p>
-        Six years in data engineering, nearly four on the payer side at Blue Cross Blue Shield
-        of Arizona and AmeriBen. Most of that work is SQL Server, SSIS and Azure Data Factory,
-        and a fair amount of it is moving payers off legacy systems onto HealthRules Payer.
-        Outside of work I've been building with Spark, Databricks and Delta Lake.
-      </p>
-      <p class="now">
-        <b>Now:</b> SQL Server developer at AmeriBen (through UST), moving employer-group
-        claims reporting from GBAS to HealthRules Payer. Based in Virginia, near DC.
+        Six years in data engineering, nearly four of them on the payer side at Blue Cross Blue
+        Shield of Arizona and AmeriBen. Most of that work is in SQL Server, Azure Data Factory and
+        Python, including the data side of two claims platform migrations to HealthRules Payer.
+        I also build AI-driven data pipelines on a lakehouse stack (PySpark, Delta Lake, DuckDB,
+        Docker), and I test the AI before I trust it.
       </p>
       <div class="links">
         <a href="mailto:7milan16@gmail.com">7milan16@gmail.com</a>
@@ -70,82 +73,60 @@
 
       <article class="entry">
         <h3>AmeriBen <span class="where">via UST Global</span></h3>
-        <p class="meta">SQL Server Developer / Data Engineer · Jan 2026 – now · remote</p>
+        <p class="meta">SQL Server Developer / Data Engineer · Jan 2026 – now</p>
+        <p>Moving claims and reporting for self-funded employer groups from GBAS to HealthRules Payer.</p>
         <ul>
-          <li>Migrating claims and financial reporting for self-funded employer groups from the
-            legacy GBAS platform to HealthRules Payer. 20+ client-facing reports so far: large
-            claims, financial summaries, contract savings, utilization, lag analysis and
-            level-of-coverage census.</li>
-          <li>Built combined GBAS + HRP reports for clients whose data sits on both systems,
-            including the first client live on both, so they see one stop-loss and large-claims
-            picture during the cutover.</li>
-          <li>Traced wrong lag results on adjusted claims back to the migrated source data
-            instead of patching each report, which fixed it for every client at once.</li>
-          <li>Reports rebuilt with AI coding tools (Devin, Windsurf) get checked against
-            current production output before they ship.</li>
+          <li>Claims conversion in T-SQL and Python: 2.4M+ claims per run, every load reconciled.</li>
+          <li>20+ client reports migrated, with combined reporting for clients on both systems.</li>
         </ul>
-        <p class="stack"><span>stack</span> SQL Server 2022 · Azure SQL · SSRS · SSIS · HealthRules Payer · TFS</p>
+        <figure class="flow" aria-label="Claims conversion pipeline at AmeriBen">
+          <ol>
+            <li><div class="node"><b>GBAS claims</b><span>dental + medical</span></div></li>
+            <li><div class="node"><b>Extract</b><span>T-SQL, arrow-odbc</span></div></li>
+            <li><div class="node"><b>Transform</b><span>Polars, DuckDB</span></div></li>
+            <li><div class="node"><b>XML</b><span>XSD-validated</span></div></li>
+            <li><div class="node"><b>Reconcile</b><span>pytest: counts, dollars</span></div></li>
+          </ol>
+        </figure>
+        <p class="stack"><span>stack</span> SQL Server · T-SQL · Python · Polars · DuckDB · XML/XSD · pytest · SSRS · HealthRules Payer</p>
       </article>
 
       <article class="entry">
         <h3>Blue Cross Blue Shield of Arizona <span class="where">via Mastek</span></h3>
-        <p class="meta">Data Engineer · Sep 2022 – Oct 2025 · Phoenix, AZ</p>
+        <p class="meta">Data Engineer · Sep 2022 – Oct 2025</p>
+        <p>Built and ran the EDI and eligibility pipelines between BCBS Arizona, CMS and vendors.</p>
         <ul>
-          <li>Consolidated EDI 834 and 837 generation (enrollment, claims, dental) into three SSIS
-            packages that produce more than 35 distinct file types for CMS, replacing a pile of
-            one-off jobs.</li>
-          <li>Shipped 25+ production deployments for CMS data exchanges, including emergency
-            releases against federal reporting deadlines.</li>
-          <li>Rebuilt the high-priority eligibility and claims pipelines after the 2024 Change
-            Healthcare (CHC) cyberattack took them down.</li>
-          <li>Used Azure Data Factory to move legacy member and claims data into HealthRules Payer
-            on Azure.</li>
-          <li>Built eligibility, claims, accumulator and value-based care feeds for OptumRx,
-            HealthEquity (with Deloitte) and Equality Health, scheduled through ActiveBatch with
-            FTP delivery.</li>
-          <li>Cut run time on hybrid on-prem/cloud extracts by about 25%. Led a small offshore
-            team and scoped new work with the business for Mastek's SOWs.</li>
+          <li>35+ CMS file types from one shared EDI 834/837 framework.</li>
+          <li>25+ production releases, plus the pipeline rebuild after the 2024 Change Healthcare attack.</li>
+          <li>Moved legacy member and claims data into HealthRules Payer.</li>
         </ul>
-
         <figure class="flow" aria-label="EDI pipeline at BCBS Arizona">
           <ol>
-            <li><div class="node"><b>SQL Server</b><span>enrollment, claims, dental</span></div></li>
-            <li><div class="node"><b>3 SSIS packages</b><span>shared EDI framework</span></div></li>
+            <li><div class="node"><b>SQL Server</b><span>enrollment, claims</span></div></li>
+            <li><div class="node"><b>SSIS</b><span>shared EDI framework</span></div></li>
             <li><div class="node"><b>35+ file types</b><span>834 / 837</span></div></li>
-            <li><div class="node"><b>ActiveBatch + FTP</b><span>fixed names and cadence</span></div></li>
-            <li><div class="node"><b>CMS, vendors</b><span>OptumRx, HealthEquity…</span></div></li>
+            <li><div class="node"><b>ActiveBatch + FTP</b><span>scheduled delivery</span></div></li>
+            <li><div class="node"><b>CMS, vendors</b><span>OptumRx and others</span></div></li>
           </ol>
-          <figcaption class="caption">EDI generation and delivery, simplified.</figcaption>
         </figure>
-
-        <p class="stack"><span>stack</span> SQL Server · SSIS · SSRS · Azure Data Factory · Azure SQL · ActiveBatch · C# · HealthRules Payer</p>
+        <p class="stack"><span>stack</span> SQL Server · SSIS · SSRS · Azure SQL · ActiveBatch · HealthRules Payer</p>
       </article>
 
       <article class="entry">
         <h3>CBRE</h3>
-        <p class="meta">Data Engineer · Feb 2021 – Sep 2022 · Dallas, TX</p>
-        <ul>
-          <li>Wrote Python, SQL and PostgreSQL pipelines on CBRE's internal ETL framework, turning
-            analysts' rules for property usage, tenant risk and leasing performance into code.</li>
-          <li>Brought in Google Mobility Reports and BREAM energy assessments as Parquet datasets
-            behind the Power BI dashboards leadership used during COVID.</li>
-          <li>Kept the daily and weekly Databricks batch jobs running: monitoring, reruns and
-            recovery.</li>
-        </ul>
-        <p class="stack"><span>stack</span> Python · SQL · PostgreSQL · Pandas · PySpark · Airflow · Power BI</p>
+        <p class="meta">Data Engineer · Feb 2021 – Sep 2022</p>
+        <p>PostgreSQL pipelines on a config-driven Python ETL framework, feeding Tableau dashboards for leadership. Helped move the platform to Snowflake.</p>
+        <p class="stack"><span>stack</span> Python · PostgreSQL · Jenkins · Amazon S3 · Snowflake · Tableau</p>
       </article>
 
       <article class="entry">
         <h3>AmNet Services</h3>
-        <p class="meta">ETL / SQL Server Developer · Oct 2019 – Aug 2020 · Fairfield, NJ</p>
-        <ul>
-          <li>SSIS ingestion of cell network test data from Excel, flat files and Access, a
-            dimensional warehouse for it, and SSRS / Power BI reports on signal strength, dropped
-            calls and E911 test-call success.</li>
-        </ul>
-        <p class="stack"><span>stack</span> SSIS · SSRS · T-SQL · ERwin · Power BI</p>
+        <p class="meta">ETL / SQL Server Developer · Oct 2019 – Aug 2020</p>
+        <p>SSIS pipelines and a dimensional warehouse for cell network test data.</p>
+        <p class="stack"><span>stack</span> SSIS · SSRS · T-SQL · Power BI</p>
       </article>
 
+      <p class="note">Full details are in the <a href="assets/MilanBarot_HealthcareDataEngineer_2026.pdf">resume</a>.</p>
     </div>
   </section>
 
@@ -156,93 +137,62 @@
 
       <article class="entry">
         <h3>Can public data beat a prediction market?</h3>
-        <p class="meta">PredictIQ · Kalshi political markets · 2026</p>
+        <p class="meta">PredictIQ · 2026</p>
         <p>
-          I wanted to know whether any cheap public signal (news, sentiment, event data or an
-          LLM's reasoning) predicts Kalshi political-market outcomes better than the market's
-          own price, out of sample. So I built a lakehouse to test it: 16 news RSS feeds, GDELT,
-          Congress.gov and live Kalshi data on a five-minute cycle, about 20 Docker containers,
-          with a RAG layer and LLMs writing bull and bear cases for each market.
+          Can news, sentiment or an LLM's reasoning predict Kalshi political markets better than
+          the market's own price? I built a lakehouse to find out.
         </p>
-
         <figure class="flow" aria-label="PredictIQ pipeline">
           <ol>
-            <li><div class="node"><b>Sources</b><span>RSS ×16, GDELT, Congress.gov, Kalshi</span></div></li>
+            <li><div class="node"><b>Sources</b><span>RSS ×16, GDELT, Kalshi</span></div></li>
             <li><div class="node"><b>Bronze</b><span>raw Parquet</span></div></li>
-            <li><div class="node"><b>Silver</b><span>4 PySpark transforms, Delta</span></div></li>
-            <li><div class="node"><b>Gold</b><span>3 transforms, signals</span></div></li>
-            <li><div class="node"><b>Analysis</b><span>ChromaDB RAG, Llama 3.3, FastAPI + React</span></div></li>
+            <li><div class="node"><b>Silver</b><span>PySpark, Delta</span></div></li>
+            <li><div class="node"><b>Gold</b><span>PySpark, RAG + LLM</span></div></li>
+            <li><div class="node"><b>Serve</b><span>DuckDB, FastAPI</span></div></li>
           </ol>
-          <figcaption class="caption">Every five minutes. A human approves each trade; sizing uses the Kelly criterion.</figcaption>
+          <figcaption class="caption">Every five minutes, ~20 Docker containers.</figcaption>
         </figure>
-
-        <p>
-          Each signal was tested with walk-forward validation (no lookahead) and bootstrapping.
-          The answer was mostly no:
-        </p>
+        <p>Tested out of sample. Mostly, no:</p>
         <table class="findings">
-          <thead><tr><th>signal</th><th>result</th></tr></thead>
           <tbody>
-            <tr><td>Sentiment, momentum, reversion, GDELT, gpt-4o-mini</td><td>All lost to the market price.</td></tr>
-            <tr><td>LLM probability estimates</td><td><span class="num">+7.2%</span> edge at 108 markets, shrinking to <span class="num">+1.1%</span> at 274 settled markets.</td></tr>
-            <tr><td>A <span class="num">+45%</span> ROI cohort</td><td>Longshot bias, not information.</td></tr>
-            <tr><td>Stop-losses</td><td>Win rate fell from <span class="num">74%</span> to <span class="num">43%</span> over 171 out-of-sample trades. Prices mean-revert, so stops sold the dips.</td></tr>
+            <tr><td>Sentiment, momentum, GDELT, gpt-4o-mini</td><td>Lost to the market price.</td></tr>
+            <tr><td>LLM probability estimates</td><td><span class="num">+7.2%</span> edge shrank to <span class="num">+1.1%</span> with more markets.</td></tr>
+            <tr><td>Stop-losses</td><td>Win rate fell from <span class="num">74%</span> to <span class="num">43%</span>.</td></tr>
           </tbody>
         </table>
-        <p>
-          At horizons of weeks, these markets look efficiently priced against cheap public
-          signals. Caveats: one venue, one year, possible leakage from LLM training data, and I
-          haven't tested arbitrage within markets.
-        </p>
+        <p class="stack"><span>stack</span> PySpark · Delta Lake · DuckDB · Docker · ChromaDB · Llama 3.3 · FastAPI · React</p>
         <div class="actions">
-          <a href="https://70milan.github.io/Kalshi_PredictionProject/">project write-up</a>
+          <a href="https://70milan.github.io/Kalshi_PredictionProject/">write-up</a>
           <a href="https://github.com/70milan/Kalshi_PredictionProject">source</a>
         </div>
       </article>
 
       <article class="entry">
         <h3>RealTime Context Engine</h3>
-        <p class="meta">Desktop app · Windows</p>
+        <p class="meta">Jobandit · open source · Windows</p>
         <p>
-          A desktop assistant for live technical interviews. An Electron shell captures screen
-          and audio and sends it to a FastAPI backend, which pulls relevant parts of my resume
-          through a RAG pipeline and streams an answer back over SSE. The first token arrives in
-          under a second.
+          An interview copilot and mock-interview coach. It transcribes the call, pulls context
+          from your resume and streams an answer in under a second.
         </p>
         <figure class="flow" aria-label="RealTime Context Engine flow">
           <ol>
-            <li><div class="node"><b>Electron</b><span>screen + audio capture</span></div></li>
-            <li><div class="node"><b>FastAPI</b><span>transcribe, build prompt</span></div></li>
+            <li><div class="node"><b>Electron</b><span>screen + audio</span></div></li>
+            <li><div class="node"><b>FastAPI</b><span>transcribe</span></div></li>
             <li><div class="node"><b>RAG</b><span>resume context</span></div></li>
             <li><div class="node"><b>LLM</b><span>streamed over SSE</span></div></li>
           </ol>
         </figure>
         <div class="actions">
-          <a id="release-link" href="https://github.com/mjulez70/realtimecontextengine/releases/latest">Download for Windows</a>
-          <a href="https://github.com/70milan/RealTime_Context_Engine">source</a>
+          <a id="release-link" href="https://github.com/mjulez70/jobandit/releases/latest">Download for Windows</a>
+          <a href="https://github.com/mjulez70/jobandit">source</a>
         </div>
-        <p class="note">
-          It's signed with a local developer certificate, so Windows SmartScreen may warn you.
-          Choose <i>More info</i> → <i>Run anyway</i>.
-        </p>
+        <p class="note">Windows SmartScreen may warn you. Choose <i>More info</i> → <i>Run anyway</i>.</p>
       </article>
 
       <article class="entry">
         <h3>YouTube Music → Spotify sync</h3>
-        <p class="meta">Dagster · runs monthly</p>
-        <p>
-          Copies new liked songs from YouTube Music into Spotify Liked Songs. A state file in S3
-          remembers which videos have been handled, so reruns never add duplicates.
-        </p>
-        <figure class="flow" aria-label="Music sync Dagster job">
-          <ol>
-            <li><div class="node"><b>Read state</b><span>processed IDs from S3</span></div></li>
-            <li><div class="node"><b>YouTube</b><span>50 latest liked, new only</span></div></li>
-            <li><div class="node"><b>Match</b><span>Spotify search, skip existing</span></div></li>
-            <li><div class="node"><b>Load</b><span>add in batches of 50</span></div></li>
-            <li><div class="node"><b>Write state</b><span>back to S3</span></div></li>
-          </ol>
-        </figure>
+        <p class="meta">Dagster · monthly</p>
+        <p>Copies new liked songs from YouTube Music to Spotify, with state in S3 so reruns never duplicate.</p>
         <div class="actions">
           <a href="https://github.com/70milan/Youtube_Spotify_Syncronization_Dagster">source</a>
         </div>
@@ -250,12 +200,8 @@
 
       <article class="entry">
         <h3>Spotify listening analytics</h3>
-        <p class="meta">Airflow / Dagster · Docker</p>
-        <p>
-          Pulls my liked songs and their audio features from the Spotify API, stages them in
-          PostgreSQL, reshapes them with Pandas and charts listening patterns in Power BI. Runs
-          monthly in Docker.
-        </p>
+        <p class="meta">Docker · PostgreSQL · Power BI</p>
+        <p>My Spotify listening history staged in PostgreSQL and charted in Power BI.</p>
         <div class="actions">
           <a href="https://github.com/70milan/spotifynolib">source</a>
         </div>
@@ -270,15 +216,15 @@
     <div class="body">
       <dl class="defs">
         <dt>healthcare</dt>
-        <dd>Claims, eligibility &amp; enrollment, accumulators, provider, value-based care, EDI 834/837, CMS submissions, HealthRules Payer, HIPAA</dd>
-        <dt>daily</dt>
-        <dd>SQL Server, T-SQL, SSIS, SSRS, Azure Data Factory, Azure SQL</dd>
+        <dd>Claims, eligibility, EDI 834/837, CMS submissions, HealthRules Payer</dd>
+        <dt>data</dt>
+        <dd>SQL Server, T-SQL, SSIS, Azure Data Factory, Python, PostgreSQL, Snowflake</dd>
         <dt>lakehouse</dt>
-        <dd>Python, PySpark, Databricks, Delta Lake, DuckDB, PostgreSQL</dd>
-        <dt>orchestration</dt>
-        <dd>ActiveBatch, SQL Server Agent, Airflow, Dagster, Docker, Jenkins, Git</dd>
-        <dt>apps &amp; AI</dt>
-        <dd>FastAPI, React, ChromaDB, OpenAI and Groq APIs, Devin, Windsurf</dd>
+        <dd>PySpark, Delta Lake, DuckDB, Polars</dd>
+        <dt>AI</dt>
+        <dd>RAG, ChromaDB, OpenAI and Groq APIs, FastAPI</dd>
+        <dt>ops</dt>
+        <dd>Git, Jenkins, Docker, Dagster, ActiveBatch</dd>
       </dl>
     </div>
   </section>
@@ -288,12 +234,12 @@
     <h2>education</h2>
     <div class="body">
       <dl class="defs">
-        <dt>2026</dt>
-        <dd>Databricks Certified Data Engineer Associate</dd>
         <dt>2022</dt>
-        <dd>B.S. Information Technology (Software Engineering), Washington University of Science &amp; Technology</dd>
+        <dd>B.S. Information Technology, Washington University of Science &amp; Technology</dd>
         <dt>2019</dt>
         <dd>B.A.S. Computer Information Systems, City University of New York</dd>
+        <dt>Jan 2027</dt>
+        <dd>Databricks Data Engineer Associate (in progress)</dd>
       </dl>
     </div>
   </section>
