@@ -10,6 +10,9 @@
   --accent: #c8102e;
   --accent-name: #e8283c;
   --accent-2: #cc1f5c;
+  --role-de: #cc1f5c;
+  --role-etl: #cc1f5c;
+  --role-sql: #cc1f5c;
   --accent-soft: #fbe0e0;
   --glow: none;
   --nav-hover: #c8102e;
@@ -35,6 +38,9 @@
     --node: #211f1c;
     --accent: #8af5c2;
     --accent-2: #c9f26b;
+    --role-de: #c9f26b;
+    --role-etl: #ff8fd1;
+    --role-sql: #ffd27a;
     --accent-name: #8af5c2;
     --accent-soft: #1e3a2e;
     --glow: 0 0 16px color-mix(in srgb, currentColor 11%, transparent);
@@ -54,6 +60,9 @@
   --node: #211f1c;
   --accent: #8af5c2;
   --accent-2: #c9f26b;
+  --role-de: #c9f26b;
+  --role-etl: #ff8fd1;
+  --role-sql: #ffd27a;
   --accent-name: #8af5c2;
   --accent-soft: #1e3a2e;
   --glow: 0 0 16px color-mix(in srgb, currentColor 11%, transparent);
@@ -191,7 +200,9 @@ p { margin: 0 0 1em; }
   color: var(--accent-name);
   text-wrap: nowrap;
 }
-.typed.role { color: var(--accent-2); }
+.typed[data-step="de"]  { color: var(--role-de); }
+.typed[data-step="etl"] { color: var(--role-etl); }
+.typed[data-step="sql"] { color: var(--role-sql); }
 .typed-text { text-shadow: var(--glow); }
 .cur {
   display: inline-block;

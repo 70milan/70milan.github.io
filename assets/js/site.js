@@ -6,12 +6,12 @@
   if (!text || !cur) return;
   var heading = text.parentNode;
 
-  // Name in the main accent, job titles in the second one.
+  // Each step sets data-step on the heading; site.css gives each one its own colour.
   var steps = [
-    { text: 'Milan Barot', role: false, hold: 5200 },
-    { text: 'Data Engineer', role: true, hold: 3200 },
-    { text: 'ETL Developer', role: true, hold: 3200 },
-    { text: 'SQL Server Developer', role: true, hold: 3200 }
+    { text: 'Milan Barot', key: 'name', hold: 5200 },
+    { text: 'Data Engineer', key: 'de', hold: 3200 },
+    { text: 'ETL Developer', key: 'etl', hold: 3200 },
+    { text: 'SQL Server Developer', key: 'sql', hold: 3200 }
   ];
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -46,7 +46,7 @@
     await wait(800);
     for (var n = 0; ; n = (n + 1) % steps.length) {
       var s = steps[n];
-      heading.classList.toggle('role', s.role);
+      heading.setAttribute('data-step', s.key);
       await type(s.text);
       await wait(s.hold);
       await erase();
